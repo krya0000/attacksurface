@@ -1,5 +1,5 @@
 # attacksurface
-Solution for hextree attack surface labs
+Working solutions for hextree attack surface labs
 
 Usage: adb shell am start -n com.example.gghhj/.FlagXX
 
